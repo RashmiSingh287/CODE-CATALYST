@@ -1,7 +1,7 @@
 const CANDIDATES_URL =
     "https://www.abtalks.in/hackathon/candidates.json";
 
- const API_URL = "http://localhost:8000/api/interview";
+ const API_URL = "https://code-catalyst-7j3t.onrender.com/api/interview";
 
 let candidate = null;
 let sessionId = null;
