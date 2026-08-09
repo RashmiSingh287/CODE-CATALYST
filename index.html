@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview.AI | AI Cohort</title>
+
+    <style>
+        .candidate-login {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    align-items: center;
+}
+
+.candidate-login input {
+    width: 250px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.candidate-login input::placeholder {
+    color: #8f96a8;
+}
+
+.candidate-login input:focus {
+    border-color: #8b5cf6;
+}
+
+.candidate-login button {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.candidate-login button:hover {
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .candidate-login {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .candidate-login input {
+        width: 100%;
+    }
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(99,102,241,.18), transparent 30%),
+                radial-gradient(circle at 20% 80%, rgba(14,165,233,.10), transparent 28%),
+                #070b14;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 45px 45px;
+        }
+
+        .container {
+            width: min(1180px, 90%);
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            box-shadow: 0 0 18px #8b5cf6;
+        }
+
+        .cohort {
+            font-size: 12px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 70px 0 45px;
+        }
+
+        .hero-left {
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            border: 1px solid rgba(139,92,246,.3);
+            background: rgba(139,92,246,.08);
+            border-radius: 30px;
+            color: #c4b5fd;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 28px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        h1 {
+            font-size: clamp(48px, 7vw, 82px);
+            line-height: .98;
+            letter-spacing: -4px;
+            margin-bottom: 28px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #fff, #a78bfa, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            max-width: 620px;
+            color: #94a3b8;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: #f8fafc;
+            color: #080b12;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139,92,246,.25);
+        }
+
+        .arrow {
+            font-size: 20px;
+        }
+
+        /* RIGHT AI PANEL */
+
+        .ai-panel {
+            width: 310px;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            background: rgba(15,23,42,.65);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 80px rgba(0,0,0,.35);
+        }
+
+        .panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .panel-title {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #64748b;
+        }
+
+        .status {
+            color: #4ade80;
+            font-size: 11px;
+        }
+
+        .signal {
+            display: flex;
+            gap: 4px;
+            align-items: end;
+            height: 65px;
+            margin-bottom: 25px;
+        }
+
+        .bar {
+            width: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to top, #6366f1, #38bdf8);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        .bar:nth-child(1) { height: 25%; }
+        .bar:nth-child(2) { height: 55%; animation-delay: .1s; }
+        .bar:nth-child(3) { height: 80%; animation-delay: .2s; }
+        .bar:nth-child(4) { height: 45%; animation-delay: .3s; }
+        .bar:nth-child(5) { height: 95%; animation-delay: .4s; }
+        .bar:nth-child(6) { height: 65%; animation-delay: .5s; }
+        .bar:nth-child(7) { height: 35%; animation-delay: .6s; }
+
+        @keyframes pulse {
+            50% { opacity: .45; transform: scaleY(.65); }
+        }
+
+        .question {
+            padding: 17px;
+            border-radius: 13px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.06);
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .question-label {
+            color: #a78bfa;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid rgba(255,255,255,.07);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .stat {
+            padding: 27px 15px;
+            border-right: 1px solid rgba(255,255,255,.07);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* TOPICS */
+
+        .topics {
+            padding: 38px 0 55px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .topic-text {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .topic-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .topic {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.08);
+            color: #94a3b8;
+            font-size: 11px;
+            background: rgba(255,255,255,.025);
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 55px;
+            }
+
+            .ai-panel {
+                width: 100%;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .topics {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .topic-list {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVBAR -->
+        <nav>
+            <div class="logo">
+                <div class="logo-dot"></div>
+                INTERVIEW.AI
+            </div>
+
+            <div class="cohort">
+                AI COHORT · 31 DAYS
+            </div>
+        </nav>
+         <div class="candidate-login">
+
+        <input
+            type="text"
+            id="candidateId"
+            placeholder="Enter your Candidate ID"
+            autocomplete="off"
+        />
+
+        <button onclick="openDashboard()">
+            Continue to Dashboard →
+        </button>
+
+    </div>
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-left">
+
+                <div class="eyebrow">
+                    <div class="live-dot"></div>
+                    ADAPTIVE TECHNICAL INTERVIEW
+                </div>
+
+                <h1>
+                    Your learning<br>
+                    journey meets<br>
+                    <span>the interview.</span>
+                </h1>
+
+                <p class="description">
+                    A technical interview agent that understands what
+                    you learned, follows your answers, digs deeper when
+                    you know your stuff, and identifies where you need
+                    to grow.
+                </p>
+
+                <button class="cta" onclick="startInterview()">
+                    Enter the Interview Room
+                    <span class="arrow">→</span>
+                </button>
+
+            </div>
+
+
+            <!-- AI VISUAL -->
+            <div class="ai-panel">
+
+                <div class="panel-top">
+                    <div class="panel-title">
+                        AGENT STATUS
+                    </div>
+
+                    <div class="status">
+                        ● READY
+                    </div>
+                </div>
+
+                <div class="signal">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+
+                <div class="question">
+
+                    <div class="question-label">
+                        SAMPLE FOLLOW-UP
+                    </div>
+
+                    Why would you choose RAG over simply
+                    increasing an LLM's context window?
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat">
+                <div class="stat-number">31</div>
+                <div class="stat-label">DAYS OF LEARNING</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">08</div>
+                <div class="stat-label">CURRICULUM MODULES</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">ADAPTIVE FOLLOW-UPS</div>
+            </div>
+
+        </section>
+
+
+        <!-- TOPICS -->
+        <section class="topics">
+
+            <div class="topic-text">
+                BUILT AROUND YOUR AI JOURNEY
+            </div>
+
+            <div class="topic-list">
+                <div class="topic">RAG</div>
+                <div class="topic">Vector Databases</div>
+                <div class="topic">Prompt Engineering</div>
+                <div class="topic">Agentic AI</div>
+                <div class="topic">MCP</div>
+                <div class="topic">Deployment</div>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+        function openDashboard() {
+
+        const candidateId =
+        document.getElementById("candidateId").value.trim();
+
+        if (!candidateId) {
+            alert("Please enter your Candidate ID.");
+            return;
+        }
+
+        window.location.href =
+        "dashboard.html?candidateId=" +
+        encodeURIComponent(candidateId);
+        }
+        function startInterview() {
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+</html>
