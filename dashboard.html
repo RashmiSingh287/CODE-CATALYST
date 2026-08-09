@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard | AI Interview Agent</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+```
+<div class="page">
+
+    <header class="header">
+        <div>
+            <div class="brand">AI INTERVIEW AGENT</div>
+            <div class="page-label">Candidate Dashboard</div>
+        </div>
+
+        <div class="candidate-mini">
+            <div class="avatar" id="avatar">?</div>
+            <div>
+                <strong id="header-name">Candidate</strong>
+                <span id="header-id">---</span>
+            </div>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Loading -->
+        <section id="loading-state" class="state-card">
+            <div class="loader"></div>
+            <h2>Loading your journey...</h2>
+            <p>We're preparing your personalized cohort dashboard.</p>
+        </section>
+
+
+        <!-- Error -->
+        <section id="error-state" class="state-card hidden">
+            <div class="error-icon">!</div>
+            <h2 id="error-title">Something went wrong</h2>
+            <p id="error-message"></p>
+            <a href="index.html" class="primary-btn">Back to Home</a>
+        </section>
+
+
+        <!-- Dashboard -->
+        <div id="dashboard-content" class="hidden">
+
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">YOUR AI COHORT JOURNEY</p>
+                    <h1>Welcome back, <span id="candidate-name"></span> 👋</h1>
+                    <p class="hero-text">
+                        Here's a snapshot of your learning journey and the areas
+                        your personalized technical interview will focus on.
+                    </p>
+                </div>
+
+                <div class="status-pill" id="candidate-status">
+                    ● ACTIVE
+                </div>
+            </section>
+
+
+            <!-- Profile + Progress -->
+            <section class="top-grid">
+
+                <div class="card profile-card">
+                    <div class="card-title">
+                        <span>Profile</span>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="profile-row">
+                            <span>Name</span>
+                            <strong id="profile-name">—</strong>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Candidate ID</span>
+                            <strong id="profile-id">—</strong>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Role</span>
+                            <strong id="profile-role">—</strong>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Experience</span>
+                            <strong id="profile-experience">—</strong>
+                        </div>
+
+                        <div class="profile-row">
+                            <span>Education</span>
+                            <strong id="profile-education">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card progress-card">
+                    <div class="card-title">
+                        <span>Cohort Progress</span>
+                        <span class="progress-number" id="progress-percent">0%</span>
+                    </div>
+
+                    <div class="progress-circle-wrap">
+                        <div class="progress-circle" id="progress-circle">
+                            <div>
+                                <strong id="completed-count">0</strong>
+                                <span>completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="progress-summary">
+                        <strong id="mission-summary">0 / 0 missions</strong>
+                        <span>tracked in your learning journey</span>
+                    </div>
+
+                    <div class="stats-row">
+                        <div>
+                            <strong id="passed-count">0</strong>
+                            <span>Passed</span>
+                        </div>
+
+                        <div>
+                            <strong id="skipped-count">0</strong>
+                            <span>Skipped</span>
+                        </div>
+
+                        <div>
+                            <strong id="practice-count">0</strong>
+                            <span>Needs Practice</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Learning Journey -->
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>Learning Journey</h2>
+                    </div>
+                    <span class="count-badge" id="mission-count">0 missions</span>
+                </div>
+
+                <div id="learning-journey" class="mission-grid"></div>
+            </section>
+
+
+            <!-- Signals -->
+            <section class="two-column">
+
+                <div class="card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">INSIGHTS</p>
+                            <h2>Learning Signals</h2>
+                        </div>
+                    </div>
+
+                    <div id="learning-signals"></div>
+                </div>
+
+
+                <div class="card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">FOCUS AREAS</p>
+                            <h2>Needs Attention</h2>
+                        </div>
+                    </div>
+
+                    <div id="needs-attention"></div>
+                </div>
+
+            </section>
+
+
+            <!-- Curriculum -->
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">31-DAY AI COHORT</p>
+                        <h2>Curriculum Overview</h2>
+                    </div>
+
+                    <span class="count-badge">31 Days</span>
+                </div>
+
+                <div id="curriculum-overview" class="curriculum-grid"></div>
+            </section>
+
+
+            <!-- Interview CTA -->
+            <section class="interview-cta">
+                <div>
+                    <p class="eyebrow">NEXT STEP</p>
+                    <h2>Ready to test your knowledge?</h2>
+                    <p>
+                        Your technical interview will be personalized using
+                        your cohort progress, attempts and learning signals.
+                    </p>
+                </div>
+
+                <a id="interview-btn" class="primary-btn" href="#">
+                    Start Technical Interview →
+                </a>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+```
+
+</body>
+</html>
